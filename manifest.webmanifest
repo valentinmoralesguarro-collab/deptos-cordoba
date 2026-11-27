@@ -1,0 +1,17 @@
+{
+  "name": "Deptos Córdoba",
+  "short_name": "Deptos",
+  "description": "Mapa de departamentos en alquiler cerca de la Facultad de Medicina en Córdoba, con marcas compartidas",
+  "lang": "es-AR",
+  "id": "/deptos-cordoba/",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#EEF3FA",
+  "theme_color": "#EEF3FA",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

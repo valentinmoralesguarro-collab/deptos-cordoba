@@ -1,0 +1,550 @@
+<!doctype html>
+<!-- Deptos Córdoba — Copyright (c) 2026 Valentín Morales. Todos los derechos reservados. -->
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#EEF3FA" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#05070F" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Deptos">
+<title>Deptos Córdoba</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-32.png" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+</head>
+<body>
+<style>
+.leaflet-image-layer,.leaflet-layer,.leaflet-marker-icon,.leaflet-marker-shadow,.leaflet-pane,.leaflet-pane>canvas,.leaflet-pane>svg,.leaflet-tile,.leaflet-tile-container,.leaflet-zoom-box{position:absolute;left:0;top:0}.leaflet-container{overflow:hidden}.leaflet-marker-icon,.leaflet-marker-shadow,.leaflet-tile{-webkit-user-select:none;-moz-user-select:none;user-select:none;-webkit-user-drag:none}.leaflet-tile::selection{background:0 0}.leaflet-safari .leaflet-tile{image-rendering:-webkit-optimize-contrast}.leaflet-safari .leaflet-tile-container{width:1600px;height:1600px;-webkit-transform-origin:0 0}.leaflet-marker-icon,.leaflet-marker-shadow{display:block}.leaflet-container .leaflet-overlay-pane svg{max-width:none!important;max-height:none!important}.leaflet-container .leaflet-marker-pane img,.leaflet-container .leaflet-shadow-pane img,.leaflet-container .leaflet-tile,.leaflet-container .leaflet-tile-pane img,.leaflet-container img.leaflet-image-layer{max-width:none!important;max-height:none!important;width:auto;padding:0}.leaflet-container img.leaflet-tile{mix-blend-mode:plus-lighter}.leaflet-container.leaflet-touch-zoom{-ms-touch-action:pan-x pan-y;touch-action:pan-x pan-y}.leaflet-container.leaflet-touch-drag{-ms-touch-action:pinch-zoom;touch-action:none;touch-action:pinch-zoom}.leaflet-container.leaflet-touch-drag.leaflet-touch-zoom{-ms-touch-action:none;touch-action:none}.leaflet-container{-webkit-tap-highlight-color:transparent}.leaflet-container a{-webkit-tap-highlight-color:rgba(51,181,229,.4)}.leaflet-tile{filter:inherit;visibility:hidden}.leaflet-tile-loaded{visibility:inherit}.leaflet-zoom-box{width:0;height:0;-moz-box-sizing:border-box;box-sizing:border-box;z-index:800}.leaflet-overlay-pane svg{-moz-user-select:none}.leaflet-pane{z-index:400}.leaflet-tile-pane{z-index:200}.leaflet-overlay-pane{z-index:400}.leaflet-shadow-pane{z-index:500}.leaflet-marker-pane{z-index:600}.leaflet-tooltip-pane{z-index:650}.leaflet-popup-pane{z-index:700}.leaflet-map-pane canvas{z-index:100}.leaflet-map-pane svg{z-index:200}.leaflet-vml-shape{width:1px;height:1px}.lvml{behavior:url(#default#VML);display:inline-block;position:absolute}.leaflet-control{position:relative;z-index:800;pointer-events:visiblePainted;pointer-events:auto}.leaflet-bottom,.leaflet-top{position:absolute;z-index:1000;pointer-events:none}.leaflet-top{top:0}.leaflet-right{right:0}.leaflet-bottom{bottom:0}.leaflet-left{left:0}.leaflet-control{float:left;clear:both}.leaflet-right .leaflet-control{float:right}.leaflet-top .leaflet-control{margin-top:10px}.leaflet-bottom .leaflet-control{margin-bottom:10px}.leaflet-left .leaflet-control{margin-left:10px}.leaflet-right .leaflet-control{margin-right:10px}.leaflet-fade-anim .leaflet-popup{opacity:0;-webkit-transition:opacity .2s linear;-moz-transition:opacity .2s linear;transition:opacity .2s linear}.leaflet-fade-anim .leaflet-map-pane .leaflet-popup{opacity:1}.leaflet-zoom-animated{-webkit-transform-origin:0 0;-ms-transform-origin:0 0;transform-origin:0 0}svg.leaflet-zoom-animated{will-change:transform}.leaflet-zoom-anim .leaflet-zoom-animated{-webkit-transition:-webkit-transform .25s cubic-bezier(0,0,.25,1);-moz-transition:-moz-transform .25s cubic-bezier(0,0,.25,1);transition:transform .25s cubic-bezier(0,0,.25,1)}.leaflet-pan-anim .leaflet-tile,.leaflet-zoom-anim .leaflet-tile{-webkit-transition:none;-moz-transition:none;transition:none}.leaflet-zoom-anim .leaflet-zoom-hide{visibility:hidden}.leaflet-interactive{cursor:pointer}.leaflet-grab{cursor:-webkit-grab;cursor:-moz-grab;cursor:grab}.leaflet-crosshair,.leaflet-crosshair .leaflet-interactive{cursor:crosshair}.leaflet-control,.leaflet-popup-pane{cursor:auto}.leaflet-dragging .leaflet-grab,.leaflet-dragging .leaflet-grab .leaflet-interactive,.leaflet-dragging .leaflet-marker-draggable{cursor:move;cursor:-webkit-grabbing;cursor:-moz-grabbing;cursor:grabbing}.leaflet-image-layer,.leaflet-marker-icon,.leaflet-marker-shadow,.leaflet-pane>svg path,.leaflet-tile-container{pointer-events:none}.leaflet-image-layer.leaflet-interactive,.leaflet-marker-icon.leaflet-interactive,.leaflet-pane>svg path.leaflet-interactive,svg.leaflet-image-layer.leaflet-interactive path{pointer-events:visiblePainted;pointer-events:auto}.leaflet-container{background:#ddd;outline-offset:1px}.leaflet-container a{color:#0078a8}.leaflet-zoom-box{border:2px dotted #38f;background:rgba(255,255,255,.5)}.leaflet-container{font-family:"Helvetica Neue",Arial,Helvetica,sans-serif;font-size:12px;font-size:.75rem;line-height:1.5}.leaflet-bar{box-shadow:0 1px 5px rgba(0,0,0,.65);border-radius:4px}.leaflet-bar a{background-color:#fff;border-bottom:1px solid #ccc;width:26px;height:26px;line-height:26px;display:block;text-align:center;text-decoration:none;color:#000}.leaflet-bar a,.leaflet-control-layers-toggle{background-position:50% 50%;background-repeat:no-repeat;display:block}.leaflet-bar a:focus,.leaflet-bar a:hover{background-color:#f4f4f4}.leaflet-bar a:first-child{border-top-left-radius:4px;border-top-right-radius:4px}.leaflet-bar a:last-child{border-bottom-left-radius:4px;border-bottom-right-radius:4px;border-bottom:none}.leaflet-bar a.leaflet-disabled{cursor:default;background-color:#f4f4f4;color:#bbb}.leaflet-touch .leaflet-bar a{width:30px;height:30px;line-height:30px}.leaflet-touch .leaflet-bar a:first-child{border-top-left-radius:2px;border-top-right-radius:2px}.leaflet-touch .leaflet-bar a:last-child{border-bottom-left-radius:2px;border-bottom-right-radius:2px}.leaflet-control-zoom-in,.leaflet-control-zoom-out{font:bold 18px 'Lucida Console',Monaco,monospace;text-indent:1px}.leaflet-touch .leaflet-control-zoom-in,.leaflet-touch .leaflet-control-zoom-out{font-size:22px}.leaflet-control-layers{box-shadow:0 1px 5px rgba(0,0,0,.4);background:#fff;border-radius:5px}.leaflet-control-layers-toggle{background-image:url(images/layers.png);width:36px;height:36px}.leaflet-retina .leaflet-control-layers-toggle{background-image:url(images/layers-2x.png);background-size:26px 26px}.leaflet-touch .leaflet-control-layers-toggle{width:44px;height:44px}.leaflet-control-layers .leaflet-control-layers-list,.leaflet-control-layers-expanded .leaflet-control-layers-toggle{display:none}.leaflet-control-layers-expanded .leaflet-control-layers-list{display:block;position:relative}.leaflet-control-layers-expanded{padding:6px 10px 6px 6px;color:#333;background:#fff}.leaflet-control-layers-scrollbar{overflow-y:scroll;overflow-x:hidden;padding-right:5px}.leaflet-control-layers-selector{margin-top:2px;position:relative;top:1px}.leaflet-control-layers label{display:block;font-size:13px;font-size:1.08333em}.leaflet-control-layers-separator{height:0;border-top:1px solid #ddd;margin:5px -10px 5px -6px}.leaflet-default-icon-path{background-image:url(images/marker-icon.png)}.leaflet-container .leaflet-control-attribution{background:#fff;background:rgba(255,255,255,.8);margin:0}.leaflet-control-attribution,.leaflet-control-scale-line{padding:0 5px;color:#333;line-height:1.4}.leaflet-control-attribution a{text-decoration:none}.leaflet-control-attribution a:focus,.leaflet-control-attribution a:hover{text-decoration:underline}.leaflet-attribution-flag{display:inline!important;vertical-align:baseline!important;width:1em;height:.6669em}.leaflet-left .leaflet-control-scale{margin-left:5px}.leaflet-bottom .leaflet-control-scale{margin-bottom:5px}.leaflet-control-scale-line{border:2px solid #777;border-top:none;line-height:1.1;padding:2px 5px 1px;white-space:nowrap;-moz-box-sizing:border-box;box-sizing:border-box;background:rgba(255,255,255,.8);text-shadow:1px 1px #fff}.leaflet-control-scale-line:not(:first-child){border-top:2px solid #777;border-bottom:none;margin-top:-2px}.leaflet-control-scale-line:not(:first-child):not(:last-child){border-bottom:2px solid #777}.leaflet-touch .leaflet-bar,.leaflet-touch .leaflet-control-attribution,.leaflet-touch .leaflet-control-layers{box-shadow:none}.leaflet-touch .leaflet-bar,.leaflet-touch .leaflet-control-layers{border:2px solid rgba(0,0,0,.2);background-clip:padding-box}.leaflet-popup{position:absolute;text-align:center;margin-bottom:20px}.leaflet-popup-content-wrapper{padding:1px;text-align:left;border-radius:12px}.leaflet-popup-content{margin:13px 24px 13px 20px;line-height:1.3;font-size:13px;font-size:1.08333em;min-height:1px}.leaflet-popup-content p{margin:17px 0;margin:1.3em 0}.leaflet-popup-tip-container{width:40px;height:20px;position:absolute;left:50%;margin-top:-1px;margin-left:-20px;overflow:hidden;pointer-events:none}.leaflet-popup-tip{width:17px;height:17px;padding:1px;margin:-10px auto 0;pointer-events:auto;-webkit-transform:rotate(45deg);-moz-transform:rotate(45deg);-ms-transform:rotate(45deg);transform:rotate(45deg)}.leaflet-popup-content-wrapper,.leaflet-popup-tip{background:#fff;color:#333;box-shadow:0 3px 14px rgba(0,0,0,.4)}.leaflet-container a.leaflet-popup-close-button{position:absolute;top:0;right:0;border:none;text-align:center;width:24px;height:24px;font:16px/24px Tahoma,Verdana,sans-serif;color:#757575;text-decoration:none;background:0 0}.leaflet-container a.leaflet-popup-close-button:focus,.leaflet-container a.leaflet-popup-close-button:hover{color:#585858}.leaflet-popup-scrolled{overflow:auto}.leaflet-oldie .leaflet-popup-content-wrapper{-ms-zoom:1}.leaflet-oldie .leaflet-popup-tip{width:24px;margin:0 auto}.leaflet-oldie .leaflet-control-layers,.leaflet-oldie .leaflet-control-zoom,.leaflet-oldie .leaflet-popup-content-wrapper,.leaflet-oldie .leaflet-popup-tip{border:1px solid #999}.leaflet-div-icon{background:#fff;border:1px solid #666}.leaflet-tooltip{position:absolute;padding:6px;background-color:#fff;border:1px solid #fff;border-radius:3px;color:#222;white-space:nowrap;-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none;pointer-events:none;box-shadow:0 1px 3px rgba(0,0,0,.4)}.leaflet-tooltip.leaflet-interactive{cursor:pointer;pointer-events:auto}.leaflet-tooltip-bottom:before,.leaflet-tooltip-left:before,.leaflet-tooltip-right:before,.leaflet-tooltip-top:before{position:absolute;pointer-events:none;border:6px solid transparent;background:0 0;content:""}.leaflet-tooltip-bottom{margin-top:6px}.leaflet-tooltip-top{margin-top:-6px}.leaflet-tooltip-bottom:before,.leaflet-tooltip-top:before{left:50%;margin-left:-6px}.leaflet-tooltip-top:before{bottom:0;margin-bottom:-12px;border-top-color:#fff}.leaflet-tooltip-bottom:before{top:0;margin-top:-12px;margin-left:-6px;border-bottom-color:#fff}.leaflet-tooltip-left{margin-left:-6px}.leaflet-tooltip-right{margin-left:6px}.leaflet-tooltip-left:before,.leaflet-tooltip-right:before{top:50%;margin-top:-6px}.leaflet-tooltip-left:before{right:0;margin-right:-12px;border-left-color:#fff}.leaflet-tooltip-right:before{left:0;margin-left:-12px;border-right-color:#fff}@media print{.leaflet-control{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+/* Layout: el mapa ocupa toda la pantalla; encima flotan una barra de vidrio y un panel (a la derecha en compu, hoja deslizable abajo en celular). */
+:root{
+  --font:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display","Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --accent:#0088FF; --accent-ink:#1E6EF4; --on-accent:#ffffff;
+  --good:#008932; --good-fill:#34C759; --mid:#C55300; --mid-fill:#FF8D28; --far:#E9152D; --far-fill:#FF383C;
+  --good-tint:rgba(52,199,89,.16); --mid-tint:rgba(255,141,40,.18); --far-tint:rgba(255,56,60,.13);
+  --label:#000; --label-2:rgba(60,60,67,.72); --label-3:rgba(60,60,67,.42);
+  --fill:rgba(118,118,128,.12); --fill-2:rgba(118,118,128,.22); --separator:rgba(60,60,67,.16);
+  --bg:#EEF3FA;
+  --glass:rgba(255,255,255,.72); --glass-strong:rgba(255,255,255,.88); --glass-inner:rgba(255,255,255,.9);
+  --glass-edge:rgba(0,0,0,.08); --glass-highlight:rgba(255,255,255,.9);
+  --blur:blur(22px) saturate(190%);
+  --shadow:0 2px 6px rgba(15,35,80,.08),0 18px 44px rgba(15,35,80,.18);
+  --shadow-sm:0 1px 2px rgba(15,35,80,.08),0 6px 16px rgba(15,35,80,.10);
+  --map:#E8EDF4; --road:#FFFFFF; --road2:#DDE3EC; --park:#CFE8C9; --water:#A9D3F2; --main:#FFD27A; --main-edge:#E8B44E;
+  --map-label:#4A5568; --dot:#0088FF; --dot-ring:#FFFFFF; --sel:#FF2D55; --seen:#A0A7B4; --star:#FF9500; --shop:#34A853; --glass-opaque-chip:rgba(255,255,255,.96); --glass-panel:rgba(255,255,255,.86); --glass-panel-solid:#F7F9FC;
+  --dest:#1C1C1E; --dest-ink:#FFFFFF;
+  --r-sm:12px; --r-md:16px; --r-lg:24px;
+  --ease:cubic-bezier(.32,.72,0,1);
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --accent:#0091FF; --accent-ink:#5CB8FF; --on-accent:#ffffff;
+  --good:#30D158; --good-fill:#30D158; --mid:#FF9F0A; --mid-fill:#FF9F0A; --far:#FF453A; --far-fill:#FF453A;
+  --good-tint:rgba(48,209,88,.2); --mid-tint:rgba(255,159,10,.2); --far-tint:rgba(255,69,58,.2);
+  --label:#fff; --label-2:rgba(235,235,245,.72); --label-3:rgba(235,235,245,.4);
+  --fill:rgba(118,118,128,.24); --fill-2:rgba(118,118,128,.36); --separator:rgba(235,235,245,.12);
+  --bg:#05070F;
+  --glass:rgba(28,30,40,.66); --glass-strong:rgba(28,30,40,.86); --glass-inner:rgba(255,255,255,.07);
+  --glass-edge:rgba(255,255,255,.08); --glass-highlight:rgba(255,255,255,.14);
+  --shadow:0 2px 6px rgba(0,0,0,.4),0 20px 48px rgba(0,0,0,.6); --shadow-sm:0 1px 2px rgba(0,0,0,.4),0 6px 16px rgba(0,0,0,.4);
+  --map:#0E131D; --road:#232B3B; --road2:#1A2130; --park:#13261B; --water:#123047; --main:#6B5527; --main-edge:#4A3A18;
+  --map-label:#A3AEC2; --dot:#0A84FF; --dot-ring:#0E131D; --sel:#FF375F; --seen:#4B5466; --star:#FFB340; --shop:#30D158; --glass-opaque-chip:rgba(36,40,52,.96); --glass-panel:rgba(26,29,38,.88); --glass-panel-solid:#171A22;
+  --dest:#F2F2F7; --dest-ink:#000000; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --accent:#0091FF; --accent-ink:#5CB8FF; --on-accent:#ffffff;
+  --good:#30D158; --good-fill:#30D158; --mid:#FF9F0A; --mid-fill:#FF9F0A; --far:#FF453A; --far-fill:#FF453A;
+  --good-tint:rgba(48,209,88,.2); --mid-tint:rgba(255,159,10,.2); --far-tint:rgba(255,69,58,.2);
+  --label:#fff; --label-2:rgba(235,235,245,.72); --label-3:rgba(235,235,245,.4);
+  --fill:rgba(118,118,128,.24); --fill-2:rgba(118,118,128,.36); --separator:rgba(235,235,245,.12);
+  --bg:#05070F;
+  --glass:rgba(28,30,40,.66); --glass-strong:rgba(28,30,40,.86); --glass-inner:rgba(255,255,255,.07);
+  --glass-edge:rgba(255,255,255,.08); --glass-highlight:rgba(255,255,255,.14);
+  --shadow:0 2px 6px rgba(0,0,0,.4),0 20px 48px rgba(0,0,0,.6); --shadow-sm:0 1px 2px rgba(0,0,0,.4),0 6px 16px rgba(0,0,0,.4);
+  --map:#0E131D; --road:#232B3B; --road2:#1A2130; --park:#13261B; --water:#123047; --main:#6B5527; --main-edge:#4A3A18;
+  --map-label:#A3AEC2; --dot:#0A84FF; --dot-ring:#0E131D; --sel:#FF375F; --seen:#4B5466; --star:#FFB340; --shop:#30D158; --glass-opaque-chip:rgba(36,40,52,.96); --glass-panel:rgba(26,29,38,.88); --glass-panel-solid:#171A22;
+  --dest:#F2F2F7; --dest-ink:#000000; color-scheme:dark}
+
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow:hidden}
+body{background:var(--bg);color:var(--label);font:15px/1.35 var(--font);-webkit-font-smoothing:antialiased}
+button,select{font:inherit;color:inherit}
+button{touch-action:manipulation;cursor:pointer}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+#map{position:fixed;inset:0;background:var(--map)}
+.leaflet-container{background:var(--map);font-family:var(--font)}
+.leaflet-control-zoom{display:none}
+
+.glass{background:var(--glass);backdrop-filter:var(--blur);-webkit-backdrop-filter:var(--blur);border:.5px solid var(--glass-edge);box-shadow:var(--shadow),inset 0 1px 0 var(--glass-highlight)}
+
+/* barra superior */
+.top{position:fixed;z-index:800;top:calc(env(safe-area-inset-top,0px) + 12px);left:max(12px,env(safe-area-inset-left,0px));display:flex;align-items:center;gap:10px;padding:8px 8px 8px 16px;border-radius:999px;max-width:calc(100% - 24px)}
+.top .t{min-width:0}
+.top h1{margin:0;font-size:16px;font-weight:700;letter-spacing:-.2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.top p{margin:0;font-size:12px;color:var(--label-2);white-space:nowrap}
+.ibtn{width:40px;height:40px;border-radius:50%;border:0;display:grid;place-items:center;background:var(--fill);color:var(--label)}
+.ibtn:active{transform:scale(.94)}
+.ibtn.on{background:var(--accent);color:var(--on-accent)}
+
+/* controles del mapa */
+.mapctl{position:fixed;z-index:700;left:max(12px,env(safe-area-inset-left,0px));bottom:calc(env(safe-area-inset-bottom,0px) + 16px);display:flex;flex-direction:column;border-radius:16px;overflow:hidden}
+.mapctl button{width:44px;height:44px;border:0;background:transparent;color:var(--label);display:grid;place-items:center}
+.mapctl button+button{border-top:.5px solid var(--separator)}
+.mapctl button:active{background:var(--fill)}
+
+/* panel */
+.panel{position:fixed;z-index:750;top:calc(env(safe-area-inset-top,0px) + 12px);right:max(12px,env(safe-area-inset-right,0px));bottom:calc(env(safe-area-inset-bottom,0px) + 12px);width:400px;border-radius:var(--r-lg);display:flex;flex-direction:column;overflow:hidden;transition:transform .45s var(--ease),opacity .3s}
+body.maponly .panel{transform:translateX(calc(100% + 24px));opacity:0;pointer-events:none}
+.grab{display:none}
+.seg{display:flex;gap:2px;padding:2px;margin:12px 12px 0;background:var(--fill);border-radius:10px}
+.seg button{flex:1;border:0;background:transparent;padding:7px 0;border-radius:8px;font-size:13px;font-weight:600;color:var(--label-2)}
+.seg button[aria-selected="true"]{background:var(--glass-strong);color:var(--label);box-shadow:var(--shadow-sm)}
+.views{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;padding:12px 12px 20px}
+.view[hidden]{display:none}
+
+/* ficha */
+.eyebrow{font-size:12px;font-weight:600;color:var(--accent-ink);text-transform:uppercase;letter-spacing:.06em;display:flex;gap:8px;align-items:center}
+.src{font-size:11px;font-weight:600;letter-spacing:0;text-transform:none;color:var(--label-2);background:var(--fill);padding:2px 8px;border-radius:999px}
+.ficha h2{margin:4px 0 2px;font-size:24px;line-height:1.15;font-weight:700;letter-spacing:-.4px;text-wrap:balance}
+.sub{color:var(--label-2);font-size:13px;margin:0}
+.big{display:flex;align-items:baseline;gap:8px;margin:14px 0 4px}
+.big b{font-size:30px;font-weight:700;letter-spacing:-.6px;font-variant-numeric:tabular-nums}
+.big span{color:var(--label-2);font-size:13px}
+.group{background:var(--glass-inner);border-radius:var(--r-md);margin-top:12px;overflow:hidden}
+.gtitle{font-size:12px;font-weight:600;color:var(--label-2);text-transform:uppercase;letter-spacing:.05em;margin:18px 4px 0}
+.row{display:flex;align-items:center;gap:10px;min-height:44px;padding:8px 14px;font-size:15px}
+.row+.row{border-top:.5px solid var(--separator)}
+.row .k{flex:1;min-width:0}
+.row .v{text-align:right;font-variant-numeric:tabular-nums;color:var(--label-2)}
+.row .v.strong{color:var(--label);font-weight:600}
+.row small{display:block;color:var(--label-2);font-size:12px}
+.pill{display:inline-flex;align-items:center;justify-content:center;min-width:58px;padding:3px 9px;border-radius:999px;font-weight:700;font-size:13px;font-variant-numeric:tabular-nums}
+.p-good{background:var(--good-tint);color:var(--good)} .p-mid{background:var(--mid-tint);color:var(--mid)} .p-far{background:var(--far-tint);color:var(--far)}
+.bus{width:86px;text-align:right;font-size:13px;color:var(--label-2)}
+.bus a{color:var(--accent-ink);text-decoration:none;font-weight:600;font-size:12px}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px}
+.tile{background:var(--glass-inner);border-radius:var(--r-sm);padding:10px 12px;display:flex;gap:10px;align-items:flex-start;min-width:0}
+.tile svg{margin-top:1px;color:var(--label-3)}
+.tile.yes svg{color:var(--good)}
+.tile div{min-width:0}
+.tile dt{font-size:11px;color:var(--label-2);text-transform:uppercase;letter-spacing:.04em}
+.tile dd{margin:0;font-size:14px;font-weight:600;overflow-wrap:anywhere}
+.tile.no dd{font-weight:500;color:var(--label-2)}
+.quote{font-size:13px;color:var(--label-2);margin:14px 4px 0;line-height:1.45}
+.actions{display:flex;gap:8px;margin-top:16px}
+.btn{flex:1;min-height:46px;border:0;border-radius:14px;background:var(--accent);color:var(--on-accent);font-weight:600;font-size:15px;display:inline-flex;align-items:center;justify-content:center;gap:6px;text-decoration:none}
+.btn.sec{background:var(--fill);color:var(--accent-ink)}
+.btn:active{filter:brightness(.92)}
+.empty{text-align:center;color:var(--label-2);padding:28px 12px}
+.empty svg{width:40px;height:40px;color:var(--label-3);margin-bottom:8px}
+
+/* lista */
+.lhead{display:flex;justify-content:space-between;align-items:center;margin:2px 4px 8px;font-size:13px;color:var(--label-2)}
+.lhead select{border:0;background:var(--fill);border-radius:8px;padding:5px 8px;font-size:13px}
+.items{list-style:none;margin:0;padding:0;background:var(--glass-inner);border-radius:var(--r-md);overflow:hidden}
+.items li+li{border-top:.5px solid var(--separator)}
+.items button{all:unset;box-sizing:border-box;width:100%;cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;padding:10px 14px}
+.items button:hover,.items button[aria-current="true"]{background:var(--fill)}
+.items .a{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.items .p{font-weight:600;font-variant-numeric:tabular-nums;text-align:right}
+.items .m,.items .w{font-size:12px;color:var(--label-2)}
+.items .w{text-align:right}
+
+/* filtros */
+.fgroup{margin-bottom:18px}
+.fgroup h3{margin:0 4px 8px;font-size:12px;font-weight:600;color:var(--label-2);text-transform:uppercase;letter-spacing:.05em}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:0;background:var(--fill);color:var(--label);padding:8px 13px;border-radius:999px;font-size:14px;font-weight:500;min-height:36px}
+.chip[aria-pressed="true"]{background:var(--accent);color:var(--on-accent)}
+.selrow{display:flex;gap:8px}
+.selrow select{flex:1;min-width:0;min-height:40px;border:0;background:var(--fill);border-radius:12px;padding:0 10px;font-size:14px}
+.reset{border:0;background:none;color:var(--accent-ink);font-weight:600;padding:8px 4px}
+.note{font-size:12px;color:var(--label-2);line-height:1.45;margin:6px 4px 0}
+.note a{color:var(--label-2)}
+
+/* rendimiento: el panel grande usa un desenfoque liviano (y ninguno en celular) para que mover el mapa no trabe */
+.panel.glass{background:var(--glass-panel);backdrop-filter:blur(10px) saturate(150%);-webkit-backdrop-filter:blur(10px) saturate(150%);contain:layout paint}
+.views{contain:content}
+@media (max-width:760px){.panel.glass{background:var(--glass-panel-solid);backdrop-filter:none;-webkit-backdrop-filter:none}}
+/* marcas */
+.marks{display:flex;flex-direction:column;gap:10px;margin-top:14px;padding:12px 14px;background:var(--glass-inner);border-radius:var(--r-md)}
+.stars{display:flex;gap:2px;align-items:center}
+.stars button{border:0;background:none;padding:4px;color:var(--label-3);line-height:0}
+.stars button svg{width:28px;height:28px;stroke-width:1.6}
+.stars button.on{color:var(--star)}
+.stars button.on svg{fill:currentColor}
+.mrow{display:flex;gap:8px}
+.tog{flex:1;min-height:40px;border:0;border-radius:12px;background:var(--fill);color:var(--label);font-weight:600;font-size:14px;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.tog[aria-pressed="true"]{background:var(--accent);color:var(--on-accent)}
+.tog.rent[aria-pressed="true"]{background:var(--far-fill);color:#fff}
+.mnote{font-size:12px;color:var(--label-2);margin:0}
+.badge{display:inline-flex;align-items:center;gap:2px;font-size:11px;font-weight:700;padding:1px 6px;border-radius:999px;background:var(--fill);color:var(--label-2);margin-left:4px;vertical-align:1px}
+.badge.st{color:var(--star)}
+.badge.rt{background:var(--far-tint);color:var(--far)}
+.items li.seen .a{color:var(--label-2)}
+/* info */
+.info h3{margin:4px 4px 8px;font-size:17px}
+.info p{margin:0 4px 12px;font-size:14px;line-height:1.5;color:var(--label-2)}
+.info .group a{color:var(--accent-ink);text-decoration:none;font-weight:600}
+.shop{position:absolute;transform:translate(-50%,-50%);width:20px;height:20px;border-radius:6px;background:var(--shop);color:#fff;display:grid;place-items:center;box-shadow:var(--shadow-sm);border:1.5px solid var(--map)}
+.shop svg{width:12px;height:12px;stroke-width:2.4}
+/* marcadores */
+.street{position:absolute;transform:translate(-50%,-50%) rotate(var(--a));font:600 11px var(--font);color:var(--map-label);white-space:nowrap;text-shadow:0 0 3px var(--map),0 0 3px var(--map),0 0 2px var(--map);pointer-events:none}
+.lbl{position:absolute;transform:translate(-50%,-50%);font:700 10px var(--font);color:var(--map-label);opacity:.8;text-transform:uppercase;letter-spacing:.14em;white-space:nowrap;text-shadow:0 0 3px var(--map),0 0 3px var(--map)}
+.plaza{position:absolute;transform:translate(-50%,-50%);font:600 11px var(--font);color:var(--good);white-space:nowrap;text-shadow:0 0 3px var(--map),0 0 3px var(--map),0 0 3px var(--map)}
+.dpin{position:absolute;transform:translate(-50%,-50%);display:flex;align-items:center;gap:6px;pointer-events:auto}
+.dpin i{width:30px;height:30px;border-radius:10px;background:var(--dest);color:var(--dest-ink);display:grid;place-items:center;font:800 13px var(--font);font-style:normal;box-shadow:var(--shadow-sm);border:2px solid var(--map)}
+.dpin span{font:700 12px var(--font);color:var(--label);white-space:nowrap;text-shadow:0 0 3px var(--map),0 0 3px var(--map),0 0 3px var(--map)}
+.price{position:absolute;transform:translate(-50%,-100%);margin-top:-4px;background:var(--glass-opaque-chip);color:var(--label);font:700 12px var(--font);padding:4px 8px;border-radius:999px;box-shadow:var(--shadow-sm);white-space:nowrap;cursor:pointer;border:.5px solid var(--glass-edge);font-variant-numeric:tabular-nums}
+.price.sel{background:var(--sel);color:#fff}
+.pickhint{position:fixed;z-index:900;left:50%;top:calc(env(safe-area-inset-top,0px) + 72px);transform:translateX(-50%);padding:10px 16px;border-radius:999px;font-weight:600;font-size:14px}
+
+/* celular: hoja deslizable */
+@media (max-width:760px){
+  .top{right:max(12px,env(safe-area-inset-right,0px))}
+  .top .t{flex:1}
+  .panel{top:auto;left:0;right:0;bottom:0;width:auto;height:var(--sheet,46%);border-radius:24px 24px 0 0;padding-bottom:env(safe-area-inset-bottom,0px);transition:height .4s var(--ease),transform .45s var(--ease),opacity .3s}
+  .panel.dragging{transition:none}
+  body.maponly .panel{transform:translateY(calc(100% - 64px - env(safe-area-inset-bottom,0px)));opacity:1;pointer-events:auto}
+  .grab{display:block;padding:8px 0 2px;cursor:grab;touch-action:none}
+  .grab::before{content:"";display:block;width:38px;height:5px;border-radius:3px;background:var(--fill-2);margin:0 auto}
+  .seg{margin-top:6px}
+  .mapctl{bottom:calc(var(--sheet,46%) + 12px);transition:bottom .4s var(--ease)}
+  body.maponly .mapctl{bottom:calc(76px + env(safe-area-inset-bottom,0px))}
+  .ficha h2{font-size:21px}
+  .big b{font-size:26px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* login y avisos de la app con cuenta */
+.loginwrap{position:fixed;inset:0;z-index:2000;display:grid;place-items:center;padding:24px max(16px,env(safe-area-inset-left,0px));background:color-mix(in srgb,var(--bg) 55%,transparent);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.loginwrap[hidden]{display:none}
+.logincard{max-width:380px;width:100%;border-radius:24px;padding:28px 22px;display:grid;gap:12px;text-align:center}
+.logincard h1{margin:0;font-size:26px;letter-spacing:-.4px}
+.logincard p{margin:0;color:var(--label-2);font-size:14px;line-height:1.45}
+#gsiButton{justify-self:center;min-height:44px;margin-top:6px}
+.loginmsg{color:var(--far)!important}
+.aviso{position:fixed;z-index:2100;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 20px);transform:translate(-50%,30px);opacity:0;pointer-events:none;background:var(--glass-opaque-chip);color:var(--label);padding:10px 16px;border-radius:14px;box-shadow:var(--shadow);font-size:14px;transition:transform .3s var(--ease),opacity .2s;max-width:calc(100% - 32px)}
+.aviso.on{transform:translate(-50%,0);opacity:1}
+.banner{position:fixed;top:0;left:0;right:0;z-index:2200;padding:10px 16px;text-align:center;background:var(--mid-fill);color:#000;font-weight:600}
+#usuario{font-size:11px;color:var(--label-3);display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:220px}
+</style>
+
+
+<section class="loginwrap" id="login">
+  <div class="logincard glass">
+    <h1>Deptos Córdoba</h1>
+    <p>Departamentos en alquiler cerca de la Facultad de Medicina, el Clínicas, la Escuela Práctica y el Kelvin.</p>
+    <p>Entrá con tu cuenta de Google: las estrellas y las marcas se comparten con todos los que entran.</p>
+    <div id="gsiButton"></div>
+    <p class="loginmsg" id="loginMsg" hidden></p>
+  </div>
+</section>
+<div class="aviso" id="aviso" role="status"></div>
+<div id="map" role="application" aria-label="Mapa de Córdoba con departamentos en alquiler"></div>
+
+<header class="top glass">
+  <div class="t"><h1>Deptos para Medicina</h1><p id="count">Córdoba · cargando…</p><span id="usuario"></span></div>
+  <button class="ibtn" id="bFull" aria-label="Agrandar el mapa" title="Agrandar el mapa">
+    <svg class="i" viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>
+  </button>
+</header>
+
+<div class="mapctl glass">
+  <button id="zIn" aria-label="Acercar"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
+  <button id="zOut" aria-label="Alejar"><svg class="i" viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
+  <button id="zFit" aria-label="Ver todos"><svg class="i" viewBox="0 0 24 24"><path d="M3 9V5a2 2 0 0 1 2-2h4M15 3h4a2 2 0 0 1 2 2v4M21 15v4a2 2 0 0 1-2 2h-4M9 21H5a2 2 0 0 1-2-2v-4"/></svg></button>
+</div>
+
+<aside class="panel glass" id="panel">
+  <div class="grab" id="grab" aria-hidden="true"></div>
+  <div class="seg" role="tablist">
+    <button role="tab" id="tFicha" aria-selected="true" data-v="ficha">Ficha</button>
+    <button role="tab" id="tLista" aria-selected="false" data-v="lista">Lista</button>
+    <button role="tab" id="tFiltros" aria-selected="false" data-v="filtros">Filtros</button>
+    <button role="tab" id="tInfo" aria-selected="false" data-v="info">Info</button>
+  </div>
+  <div class="views" id="views">
+    <section class="view ficha" id="vFicha"></section>
+    <section class="view" id="vLista" hidden>
+      <div class="lhead"><span id="lcount"></span>
+        <label for="sort" class="sr">Ordenar <select id="sort"><option value="p">Más baratos</option><option value="2">Cerca de la facultad</option><option value="1">Cerca del Clínicas</option><option value="5">Cerca del Kelvin</option><option value="6">Cerca de la Escuela Práctica</option><option value="s">Mejor puntuados</option><option value="0">Cerca de Nueva Córdoba</option></select></label></div>
+      <ul class="items" id="items"></ul>
+    </section>
+    <section class="view" id="vFiltros" hidden>
+      <div class="fgroup"><h3>Alquiler + expensas</h3><div class="chips" id="cPrecio"></div></div>
+      <div class="fgroup"><h3>Mis marcas</h3><div class="chips" id="cMarcas"></div></div>
+      <div class="fgroup"><h3>Que tenga</h3><div class="chips" id="cTiene"></div></div>
+      <div class="fgroup"><h3>Caminando hasta la facultad</h3><div class="chips" id="cWalk"></div></div>
+      <div class="fgroup"><h3>Barrio y portal</h3><div class="selrow"><select id="fBarrio" aria-label="Barrio"><option value="">Todos los barrios</option></select><select id="fSrc" aria-label="Portal"><option value="">Todos los portales</option></select></div></div>
+      <div class="fgroup"><h3>En el mapa</h3><div class="chips" id="cCapas"></div></div>
+      <button class="reset" id="reset">Borrar filtros</button>
+    </section>
+    <section class="view info" id="vInfo" hidden>
+      <h3>De dónde salen los departamentos</h3>
+      <p>Revisados el 26/11/2026. Cada ficha tiene el botón “Ver aviso y fotos”, que lleva al aviso original con el teléfono de la inmobiliaria.</p>
+      <div class="group" id="infoSrc"></div>
+      <p class="gtitle">Lo que no se pudo sumar</p>
+      <p>Properati no deja entrar, Antonini no tiene departamentos en alquiler en su web, y Instagram pide iniciar sesión para ver las publicaciones.</p>
+      <p class="gtitle">Cómo leer los datos</p>
+      <p>Solo hay deptos que quedan a una hora o menos caminando de la Facultad, el Clínicas, la Escuela Práctica y el Kelvin.</p>
+      <p>Solo hay deptos de hasta $800.000 por mes sumando alquiler y expensas. Si un aviso no dice las expensas, solo entra con alquiler de hasta $700.000. Los impuestos (municipal, rentas, agua), la luz y el gas casi siempre van aparte.</p>
+      <p>Los minutos a pie salen del ruteo de calles de OpenStreetMap. Los de colectivo son una estimación (caminar a la parada, espera y viaje): tocá “Cómo llegar” para ver las líneas reales en Google Maps.</p>
+      <p>Cocina, aire y calefacción salen del texto de cada aviso. Si dice “no menciona”, puede que lo tenga igual: preguntá.</p>
+      <p class="gtitle">Tus marcas</p>
+      <p id="infoMarks">Las estrellas, “Ya lo vi” y “Se alquiló” se guardan en este navegador.</p>
+      <p class="note">Plano y supermercados © colaboradores de <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>.</p>
+    </section>
+  </div>
+</aside>
+
+<div class="pickhint glass" id="pickhint" hidden>Tocá en el mapa dónde queda el Kelvin</div>
+
+<script src="https://accounts.google.com/gsi/client" async defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="backend.js"></script>
+<script>
+const DEST=[
+  {n:'Nueva Córdoba (Plaza España)',s:'Nueva Córdoba',k:'N',lat:-31.42856,lng:-64.18488},
+  {n:'Hospital de Clínicas',s:'Clínicas',k:'H',lat:-31.40536,lng:-64.20368},
+  {n:'Facultad de Medicina (Pabellón Perú, Ciudad Universitaria)',s:'Facultad',k:'U',lat:-31.43676,lng:-64.18780},
+  {n:'Terminal de Ómnibus',s:'Terminal',k:'T',lat:-31.42256,lng:-64.17566},
+  {n:'Cabildo (Plaza San Martín)',s:'Cabildo',k:'C',lat:-31.41680,lng:-64.18475},
+  {n:'Instituto Kelvin (Crisol 263)',s:'Kelvin',k:'K',lat:-31.4295931,lng:-64.1857279},
+  {n:'Escuela Práctica (Santa Rosa 1085)',s:'Escuela Práctica',k:'E',lat:-31.4082916,lng:-64.1974089},
+];
+const ORDER=[5,2,6,1,0,4,3];
+const SOURCES={'Argenprop':'https://www.argenprop.com','MercadoLibre':'https://inmuebles.mercadolibre.com.ar','Zonaprop':'https://www.zonaprop.com.ar','La Voz':'https://clasificados.lavoz.com.ar','Juárez Beltrán':'https://juarezbeltran.com.ar','Venezia & Asoc.':'https://veneziayasociados.com','Bustamante':'https://www.bustamantebienesraices.net','Salerno':'https://www.salernoinmobiliaria.com'};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const STAR='<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/>';
+const CART='<path d="M3 4h2l2.4 11h10.2l2-8H6.2"/><circle cx="9" cy="19" r="1.4"/><circle cx="17" cy="19" r="1.4"/>';
+const ICON={
+  coc:'<path d="M4 10h16v10H4zM8 6v4M12 4v6M16 6v4"/>',
+  aire:'<path d="M12 3v18M4.5 7.5l15 9M19.5 7.5l-15 9"/>',
+  cal:'<path d="M12 3c2 3 5 5 5 9a5 5 0 0 1-10 0c0-2 1-3.5 2-4.5 0 2 1 3 2 3 0-3-1-5 1-7.5z"/>',
+  con:'<path d="M7 3h7l5 5v13H7zM14 3v5h5M10 13h6M10 17h6"/>',
+  amob:'<path d="M4 18v-6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v6M4 14h16M6 18v2M18 18v2M7 10V7a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v3"/>',
+  balc:'<path d="M3 21h18M5 21v-8h14v8M9 13v8M15 13v8M7 13V5h10v8"/>',
+  mas:'<circle cx="7" cy="9" r="2"/><circle cx="17" cy="9" r="2"/><circle cx="10" cy="5" r="2"/><circle cx="14" cy="5" r="2"/><path d="M8 17c0-3 2-5 4-5s4 2 4 5-2 3-4 3-4 0-4-3z"/>',
+  amb:'<path d="M3 21V9l9-6 9 6v12zM9 21v-6h6v6"/>'
+};
+const svg=(p,c='i')=>'<svg class="'+c+'" viewBox="0 0 24 24">'+p+'</svg>';
+let kelvin=null; try{const k=JSON.parse(localStorage.getItem('kelvin')||'null'); if(k&&k.lat) kelvin=k;}catch(e){}
+let D=[],BASE=null,sel=null,picking=false;
+const F={max:800000,tiene:new Set(),walk:0,barrio:'',src:'',marcas:new Set(['sinAlq']),capas:new Set(['super'])};
+/* marcas compartidas: viven en la planilla de Google (backend Apps Script). Las trae Backend al iniciar sesión
+   y cada vez que otra cuenta cambia algo (sondeo cada 20 s). */
+let M={}; const shared=true;
+const mk=id=>M[id]||{};
+async function setMark(id,patch){
+  const prev=mk(id), cur={v:false,s:0,a:false,...prev,...patch}; M={...M,[id]:cur}; refresh();
+  try{const r=await Backend.llamar('setMarca',{id,v:!!cur.v,s:cur.s|0,a:!!cur.a}); if(!r||!r.ok) throw new Error(r&&r.error); if(r.marcas){M=r.marcas; refresh();}}
+  catch(e){M={...M,[id]:prev}; refresh(); aviso('No se pudo guardar. Revisá la conexión y probá de nuevo.');}
+}
+function markNote(){const el=document.getElementById('infoMarks'); if(el) el.textContent='Las estrellas, “Ya lo vi” y “Se alquiló” se guardan en una planilla compartida: las ve cualquiera que entre con su cuenta de Google, y se actualizan solas cada 20 segundos.';}
+let tAviso; function aviso(t){const el=document.getElementById('aviso'); el.textContent=t; el.classList.add('on'); clearTimeout(tAviso); tAviso=setTimeout(()=>el.classList.remove('on'),3500);}
+window.App={setMarcas(m){M=m||{}; if(D.length) refresh();}, setUsuario(email){const u=document.getElementById('usuario'); if(u) u.textContent=email||'';}};
+const $=id=>document.getElementById(id);
+const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const fmt=n=>n==null?'—':'$'+n.toLocaleString('es-AR');
+const fmtk=n=>'$'+Math.round(n/1000)+'k';
+const total=x=>x.precio+(x.exp||0);
+function hav(a,b){const R=6371000,r=Math.PI/180,dl=(b.lat-a.lat)*r,dn=(b.lng-a.lng)*r;const h=Math.sin(dl/2)**2+Math.cos(a.lat*r)*Math.cos(b.lat*r)*Math.sin(dn/2)**2;return 2*R*Math.asin(Math.sqrt(h));}
+function times(x,i){ return {walk:x.walk[i],carM:x.cd[i]}; }
+function busText(t){ if(t.walk<=15) return 'A pie'; return '~'+Math.round(12+t.carM/1000/14*60)+' min'; }
+const band=w=>w<=15?'p-good':w<=30?'p-mid':'p-far';
+const gmaps=(x,d)=>'https://www.google.com/maps/dir/?api=1&origin='+x.lat+','+x.lng+'&destination='+d.lat+','+d.lng+'&travelmode=transit';
+const yes=v=>v==='Sí'||/^(Sí|Separada|Semi|Integrada|Kitchenette|Calef|Radiad|Split|Losa|1 año|2 años)/.test(v||'');
+
+/* ---------- mapa ---------- */
+const map=L.map('map',{zoomControl:false,attributionControl:false,preferCanvas:true,minZoom:12,maxZoom:18,zoomSnap:.5,tap:true});
+map.setMaxBounds([[-31.47,-64.27],[-31.37,-64.14]]);
+const cv=L.canvas({padding:.4});
+const baseLayer=L.layerGroup().addTo(map),dotLayer=L.layerGroup().addTo(map),destLayer=L.layerGroup().addTo(map);
+function dec(a){const o=[];let x=0,y=0;for(let i=0;i<a.length;i+=2){x+=a[i];y+=a[i+1];o.push([y/1e5,x/1e5]);}return o;}
+const icon=(html)=>L.divIcon({className:'',html,iconSize:[0,0]});
+/* El plano se dibuja como ~8 capas grandes (una por estilo) en su propio canvas, separado de los puntos:
+   así mover los puntos o filtrar no obliga a redibujar miles de calles. */
+const baseCv=L.canvas({padding:.5,pane:'tilePane'});
+let GEO=null;
+function geo(){ if(GEO||!BASE) return GEO;
+  GEO={p:BASE.p.map(dec),w:BASE.w.map(dec),r3:BASE.r[3].map(dec),r2:BASE.r[2].map(dec),r1:BASE.r[1].map(dec),m:[].concat(...(BASE.m||[]).map(([n,gs])=>gs.map(dec)))};
+  return GEO; }
+function drawBase(){
+  baseLayer.clearLayers(); if(!BASE) return; const G=geo(), o={renderer:baseCv,interactive:false,smoothFactor:1.5};
+  L.polygon(G.p,{...o,stroke:false,fillColor:css('--park'),fillOpacity:1}).addTo(baseLayer);
+  L.polyline(G.w,{...o,color:css('--water'),weight:6}).addTo(baseLayer);
+  L.polyline(G.r3,{...o,color:css('--road'),weight:2}).addTo(baseLayer);
+  L.polyline(G.r2,{...o,color:css('--road'),weight:3.5}).addTo(baseLayer);
+  L.polyline(G.r1,{...o,color:css('--road2'),weight:5}).addTo(baseLayer);
+  L.polyline(G.m,{...o,color:css('--main-edge'),weight:7}).addTo(baseLayer);
+  L.polyline(G.m,{...o,color:css('--main'),weight:5}).addTo(baseLayer);
+  (BASE.lb||[]).forEach(([n,a,b,ang])=>L.marker([a,b],{interactive:false,keyboard:false,icon:icon('<div class="street" style="--a:'+ang+'deg">'+n+'</div>')}).addTo(baseLayer));
+  [['Nueva Córdoba',-31.4262,-64.1862],['Centro',-31.4150,-64.1895],['Alberdi',-31.4072,-64.2085],['Alto Alberdi',-31.4045,-64.2225],['Observatorio',-31.4215,-64.2010],['Güemes',-31.4290,-64.1960],['Ciudad Universitaria',-31.4420,-64.1930],['General Paz',-31.4110,-64.1700]]
+   .forEach(([t,a,b])=>L.marker([a,b],{interactive:false,keyboard:false,icon:icon('<div class="lbl">'+t+'</div>')}).addTo(baseLayer));
+  L.marker([-31.4093,-64.19578],{interactive:false,keyboard:false,icon:icon('<div class="plaza">Plaza Colón</div>')}).addTo(baseLayer);
+  L.marker([-31.4317,-64.1790],{interactive:false,keyboard:false,icon:icon('<div class="plaza">Parque Sarmiento</div>')}).addTo(baseLayer);
+  drawShops();
+}
+const shopLayer=L.layerGroup().addTo(map);
+function drawShops(){
+  shopLayer.clearLayers(); if(!BASE||!F.capas.has('super')) return;
+  (BASE.sm||[]).forEach(([n,a,b])=>L.marker([a,b],{keyboard:false,icon:icon('<div class="shop">'+svg(CART)+'</div>')}).bindTooltip(esc(n),{direction:'top',offset:[0,-10]}).addTo(shopLayer));
+}
+function drawDest(){
+  destLayer.clearLayers();
+  const all=DEST;
+  all.forEach(d=>L.marker([d.lat,d.lng],{keyboard:false,zIndexOffset:500,icon:icon('<div class="dpin"><i>'+d.k+'</i><span>'+d.s+'</span></div>')}).bindTooltip(d.n,{direction:'top',offset:[0,-14]}).addTo(destLayer));
+}
+function passes(x){
+  if(total(x)>F.max) return false;
+  const m=mk(x.id);
+  if(F.marcas.has('sinAlq')&&m.a) return false;
+  if(F.marcas.has('sinVistos')&&m.v) return false;
+  if(F.marcas.has('estrellas')&&!(m.s>0)) return false;
+  for(const t of F.tiene){ if(t==='aire'&&x.aire!=='Sí')return false; if(t==='cal'&&x.cal==='No menciona')return false; if(t==='con'&&x.con==='Consultar')return false; if(t==='amob'&&x.amob!=='Sí')return false; if(t==='exp'&&x.exp==null)return false; if(t==='bal'&&x.balcon!=='Sí')return false; }
+  if(F.walk&&x.walk[2]>F.walk) return false;
+  if(F.barrio&&x.barrio!==F.barrio) return false;
+  if(F.src&&(x.src||'Argenprop')!==F.src) return false;
+  return true;
+}
+let lastMode=null;
+function drawDots(){
+  dotLayer.clearLayers();
+  const z=map.getZoom(), list=D.filter(passes); lastMode=z>=16;
+  const C={ring:css('--dot-ring'),dot:css('--dot'),seen:css('--seen'),star:css('--star'),far:css('--far-fill'),sel:css('--sel')};
+  if(z>=16){
+    const b=map.getBounds().pad(.2);
+    list.filter(x=>b.contains([x.lat,x.lng])).forEach(x=>{
+      const m=L.marker([x.lat,x.lng],{icon:icon('<div class="price'+(sel===x?' sel':'')+'">'+fmtk(total(x))+'</div>'),zIndexOffset:sel===x?1000:0,keyboard:false});
+      m.on('click',()=>select(x)); m.addTo(dotLayer);});
+  } else {
+    list.forEach(x=>{
+      if(sel===x) return;
+      const mm=mk(x.id), col=mm.a?C.far:mm.s>0?C.star:mm.v?C.seen:C.dot;
+      const m=L.circleMarker([x.lat,x.lng],{renderer:cv,radius:(z>=15?8:6.5)+(mm.s>0?1.5:0),weight:2,color:C.ring,fillColor:col,fillOpacity:1});
+      m.on('click',()=>select(x)); m.bindTooltip(esc(x.dir)+' · '+fmt(total(x))+(mm.s?' · '+'★'.repeat(mm.s):''),{direction:'top'}); m.addTo(dotLayer);});
+    if(sel&&passes(sel)) L.circleMarker([sel.lat,sel.lng],{renderer:cv,radius:11,weight:3,color:C.ring,fillColor:C.sel,fillOpacity:1}).addTo(dotLayer);
+  }
+}
+/* redibuja los puntos solo cuando hace falta: al cruzar el zoom de las etiquetas de precio,
+   o (con etiquetas) cuando termina de moverse el mapa, una vez por pausa */
+let mvT=0;
+map.on('zoomend',drawDots);
+map.on('moveend',()=>{if(map.getZoom()<16)return; clearTimeout(mvT); mvT=setTimeout(drawDots,120);});
+
+/* ---------- ficha ---------- */
+function ficha(x){
+  const v=$('vFicha');
+  if(!x){v.innerHTML='<div class="empty">'+svg('<path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/>')+'<p><b>Tocá un punto del mapa</b><br>o elegí uno de la lista para ver precio, tiempos y qué tiene.</p></div>';return;}
+  const rows=ORDER.map(i=>{
+    const d=DEST[i];
+    const t=times(x,i);
+    return '<div class="row"><span class="k">'+d.s+(t.est?'<small>aprox., en línea recta</small>':'')+'</span><span class="pill '+band(t.walk)+'">'+t.walk+' min</span><span class="bus">'+busText(t)+'<br><a href="'+gmaps(x,d)+'" target="_blank" rel="noopener">Cómo llegar</a></span></div>';
+  }).join('');
+  const tile=(ic,k,val)=>'<div class="tile '+(yes(val)?'yes':'no')+'">'+svg(ICON[ic])+'<div><dt>'+k+'</dt><dd>'+esc(val)+'</dd></div></div>';
+  const impTxt=esc(/^Incluid/.test(x.imp||'')?x.imp:(x.imp||'No dice, preguntar'));
+  const m=mk(x.id);
+  const starsH=[1,2,3,4,5].map(n=>'<button data-star="'+n+'" class="'+(m.s>=n?'on':'')+'" aria-label="'+n+' estrella'+(n>1?'s':'')+'">'+svg(STAR)+'</button>').join('');
+  v.innerHTML=`
+   <div class="eyebrow">${esc(x.barrio)}<span class="src">${esc(x.src||'Argenprop')}</span></div>
+   <h2>${esc(x.dir)}</h2>
+   <p class="sub">${x.dorm}${x.m2?' · '+x.m2+' m²':''}${x.aprox?' · ubicación aproximada':''}</p>
+   <div class="big"><b>${fmt(total(x))}</b><span>${x.exp!=null?'por mes, con expensas':'por mes, sin expensas'}</span></div>
+   <div class="marks">
+     <div class="stars" id="stars">${starsH}<span class="mnote" style="margin-left:auto">${shared?'Se comparte con todos los que entran':''}</span></div>
+     <div class="mrow"><button class="tog" id="tVisto" aria-pressed="${!!m.v}">${m.v?'✓ Ya lo vi':'Marcar como visto'}</button><button class="tog rent" id="tAlq" aria-pressed="${!!m.a}">${m.a?'Se alquiló':'¿Se alquiló?'}</button></div>
+   </div>
+   <div class="group">
+     <div class="row"><span class="k">Alquiler</span><span class="v strong">${fmt(x.precio)}</span></div>
+     <div class="row"><span class="k">Expensas</span><span class="v">${x.exp!=null?fmt(x.exp):'El aviso no las dice'}</span></div>
+     <div class="row"><span class="k">Impuestos<small>municipal, rentas, agua</small></span><span class="v">${impTxt}</span></div>
+     <div class="row"><span class="k">Luz y gas</span><span class="v">Aparte, según consumo</span></div>
+   </div>
+   <p class="gtitle">Cuánto tarda</p>
+   <div class="group">${rows}</div>
+   <p class="gtitle">Qué tiene</p>
+   <dl class="tiles" style="margin:12px 0 0">
+     ${tile('coc','Cocina',x.coc)}${tile('aire','Aire acond.',x.aire)}
+     ${tile('cal','Calefacción',x.cal)}${tile('con','Contrato',x.con+(x.ajuste?' · '+x.ajuste:''))}
+     ${tile('amob','Amoblado',x.amob)}${tile('balc','Balcón',x.balcon)}
+     ${tile('mas','Mascotas',x.mascotas==='?'?'No dice':x.mascotas)}${tile('amb','Ambientes',x.dorm)}
+   </dl>
+   ${x.nota?'<p class="quote">“'+esc(x.nota)+'…”</p>':''}
+   <div class="actions"><a class="btn" href="${/^https:\/\//.test(x.url)?esc(x.url):'#'}" target="_blank" rel="noopener">Ver aviso y fotos</a><a class="btn sec" href="${gmaps(x,DEST[2])}" target="_blank" rel="noopener">Ir a la facu</a></div>`;
+  $('stars').onclick=e=>{const b=e.target.closest('[data-star]');if(!b)return;const n=+b.dataset.star;setMark(x.id,{s:m.s===n?0:n});};
+  $('tVisto').onclick=()=>setMark(x.id,{v:!m.v});
+  $('tAlq').onclick=()=>setMark(x.id,{a:!m.a});
+}
+
+/* ---------- lista ---------- */
+function lista(){
+  const s=$('sort').value, L2=D.filter(passes).sort((a,b)=>s==='p'?total(a)-total(b):s==='s'?((mk(b.id).s||0)-(mk(a.id).s||0))||total(a)-total(b):a.walk[+s]-b.walk[+s]);
+  $('lcount').textContent=L2.length+' departamentos';
+  const wi=(s==='p'||s==='s')?2:+s, wn=DEST[wi].s;
+  $('items').innerHTML=L2.map(x=>{const m=mk(x.id);const b=(m.s?'<span class="badge st">'+'★'.repeat(m.s)+'</span>':'')+(m.v?'<span class="badge">Visto</span>':'')+(m.a?'<span class="badge rt">Alquilado</span>':'');
+    return `<li class="${m.v?'seen':''}"><button data-id="${esc(x.id)}" ${sel===x?'aria-current="true"':''}><span class="a">${esc(x.dir)}${b}</span><span class="p">${fmt(total(x))}</span><span class="m">${esc(x.barrio)} · ${esc(x.dorm)} · ${esc(x.src||'Argenprop')}</span><span class="w">${x.walk[wi]} min a ${esc(wn)}</span></button></li>`;}).join('');
+}
+$('items').onclick=e=>{const b=e.target.closest('button[data-id]');if(b){const x=D.find(y=>y.id===b.dataset.id);select(x);map.setView([x.lat,x.lng],Math.max(map.getZoom(),15.5));}};
+$('sort').onchange=lista;
+
+/* ---------- filtros ---------- */
+function chipSet(el,items,isOn,onTap){el.innerHTML=items.map(([v,t])=>'<button class="chip" data-v="'+v+'" aria-pressed="'+isOn(v)+'">'+t+'</button>').join('');el.onclick=e=>{const b=e.target.closest('.chip');if(b){onTap(b.dataset.v);renderFilters();refresh();}};}
+function renderFilters(){
+  chipSet($('cPrecio'),[[500000,'$500k'],[600000,'$600k'],[650000,'$650k'],[700000,'$700k'],[750000,'$750k'],[800000,'$800k']],v=>+v===F.max,v=>F.max=+v);
+  chipSet($('cMarcas'),[['sinAlq','Ocultar alquilados'],['sinVistos','Ocultar vistos'],['estrellas','Solo con estrellas']],v=>F.marcas.has(v),v=>F.marcas.has(v)?F.marcas.delete(v):F.marcas.add(v));
+  chipSet($('cCapas'),[['super','Supermercados']],v=>F.capas.has(v),v=>{F.capas.has(v)?F.capas.delete(v):F.capas.add(v);drawShops();});
+  chipSet($('cTiene'),[['aire','Aire'],['cal','Calefacción'],['con','Contrato informado'],['exp','Expensas informadas'],['amob','Amoblado'],['bal','Balcón']],v=>F.tiene.has(v),v=>F.tiene.has(v)?F.tiene.delete(v):F.tiene.add(v));
+  chipSet($('cWalk'),[[0,'Da igual'],[15,'Hasta 15 min'],[25,'Hasta 25 min'],[35,'Hasta 35 min']],v=>+v===F.walk,v=>F.walk=+v);
+}
+$('fBarrio').onchange=e=>{F.barrio=e.target.value;refresh();};
+$('fSrc').onchange=e=>{F.src=e.target.value;refresh();};
+$('reset').onclick=()=>{F.max=800000;F.tiene.clear();F.marcas=new Set(['sinAlq']);F.walk=0;F.barrio='';F.src='';$('fBarrio').value='';$('fSrc').value='';renderFilters();refresh();};
+
+/* ---------- vistas, hoja y pantalla completa ---------- */
+function show(v){['ficha','lista','filtros','info'].forEach(n=>{const on=n===v;$('v'+n[0].toUpperCase()+n.slice(1)).hidden=!on;document.querySelector('.seg [data-v="'+n+'"]').setAttribute('aria-selected',on);});$('views').scrollTop=0;}
+document.querySelector('.seg').onclick=e=>{const b=e.target.closest('button[data-v]');if(b){show(b.dataset.v);if(document.body.classList.contains('maponly'))toggleMap(false);if(isPhone()&&sheetH()<0.4)setSheet(.55);}};
+const isPhone=()=>innerWidth<=760;
+let sheet=.46; const sheetH=()=>sheet;
+function setSheet(f){sheet=Math.max(.12,Math.min(.9,f));document.documentElement.style.setProperty('--sheet',(sheet*100)+'%');}
+(function drag(){const g=$('grab'),p=$('panel');let y0=0,h0=0,on=false;
+  g.addEventListener('pointerdown',e=>{on=true;y0=e.clientY;h0=sheet;p.classList.add('dragging');g.setPointerCapture(e.pointerId);});
+  g.addEventListener('pointermove',e=>{if(!on)return;setSheet(h0+(y0-e.clientY)/innerHeight);});
+  g.addEventListener('pointerup',()=>{if(!on)return;on=false;p.classList.remove('dragging');const s=[.16,.46,.88];setSheet(s.reduce((a,b)=>Math.abs(b-sheet)<Math.abs(a-sheet)?b:a));});
+  g.addEventListener('click',()=>{if(Math.abs(sheet-h0)<.02)setSheet(sheet<.4?.46:sheet<.7?.88:.16);});
+})();
+function toggleMap(force){
+  const on=force===undefined?!document.body.classList.contains('maponly'):force;
+  document.body.classList.toggle('maponly',on); $('bFull').classList.toggle('on',on);
+  $('bFull').setAttribute('aria-label',on?'Mostrar el panel':'Agrandar el mapa');
+  try{ if(on&&!document.fullscreenElement&&document.documentElement.requestFullscreen) document.documentElement.requestFullscreen().catch(()=>{}); if(!on&&document.fullscreenElement) document.exitFullscreen().catch(()=>{}); }catch(e){}
+  setTimeout(()=>map.invalidateSize(),460);
+}
+$('bFull').onclick=()=>toggleMap();
+$('zIn').onclick=()=>map.zoomIn(); $('zOut').onclick=()=>map.zoomOut(); $('zFit').onclick=fit;
+function fit(){const pts=D.filter(passes).map(x=>[x.lat,x.lng]).concat(DEST.map(d=>[d.lat,d.lng]));if(!pts.length)return;const pr=isPhone()?{paddingTopLeft:[20,80],paddingBottomRight:[20,innerHeight*sheet+20]}:{paddingTopLeft:[30,80],paddingBottomRight:[440,30]};map.fitBounds(L.latLngBounds(pts),pr);}
+
+function select(x){sel=x;ficha(x);show('ficha');drawDots();lista();if(isPhone()&&sheet<.4)setSheet(.46);if(document.body.classList.contains('maponly'))toggleMap(false);}
+function refresh(){if(sel&&!passes(sel)&&!mk(sel.id).a)sel=null;drawDots();lista();ficha(sel);$('count').textContent='Córdoba · '+D.filter(passes).length+' deptos hasta '+fmt(F.max);}
+function startPick(){picking=true;$('pickhint').hidden=false;$('map').style.cursor='crosshair';if(isPhone())setSheet(.16);}
+map.on('click',e=>{if(!picking)return;picking=false;$('pickhint').hidden=true;$('map').style.cursor='';kelvin={lat:e.latlng.lat,lng:e.latlng.lng};try{localStorage.setItem('kelvin',JSON.stringify(kelvin))}catch(_){}drawDest();ficha(sel);if(isPhone())setSheet(.46);});
+const rerender=()=>{drawBase();drawDots();};
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',rerender);
+new MutationObserver(rerender).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+
+setSheet(.46); renderFilters(); ficha(null);
+Promise.all([fetch('deptos.json').then(r=>r.json()),fetch('base.json').then(r=>r.json())]).then(([d,b])=>{
+  D=d;BASE=b;
+  const cnt={},srcs={};D.forEach(x=>{cnt[x.barrio]=(cnt[x.barrio]||0)+1;srcs[x.src||'Argenprop']=(srcs[x.src||'Argenprop']||0)+1;});
+  Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a]).forEach(k=>$('fBarrio').add(new Option(k+' ('+cnt[k]+')',k)));
+  Object.keys(srcs).sort((a,b)=>srcs[b]-srcs[a]).forEach(k=>$('fSrc').add(new Option(k+' ('+srcs[k]+')',k)));
+  $('infoSrc').innerHTML=Object.keys(srcs).sort((a,b)=>srcs[b]-srcs[a]).map(k=>'<div class="row"><span class="k">'+(SOURCES[k]?'<a href="'+SOURCES[k]+'" target="_blank" rel="noopener">'+esc(k)+'</a>':esc(k))+'</span><span class="v">'+srcs[k]+' deptos</span></div>').join('');
+  markNote();
+  drawBase();drawDest();refresh();fit();
+}).catch(()=>{$('vFicha').innerHTML='<div class="empty"><p><b>No se pudieron cargar los datos.</b><br>Recargá la página.</p></div>';});
+</script>
+<script>if('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(()=>{});</script>
+</body>
+</html>
